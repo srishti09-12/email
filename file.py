@@ -28,3 +28,20 @@ except Exception as e:
     print("Error:", e)
 finally:
     server.quit()
+
+
+
+import tkinter as tk
+from tkinter import scrolledtext
+
+def show_popup(title, message):
+    root = tk.Tk()
+    root.title(title)
+    root.geometry("400x200")
+    txt = scrolledtext.ScrolledText(root, wrap=tk.WORD)
+    txt.insert(tk.END, message)
+    txt.pack(expand=True, fill='both')
+    root.mainloop()
+
+long_message = "Very long alert message that exceeds notification limits..."
+show_popup("Alert", long_message)
